@@ -1,0 +1,40 @@
+[package]
+name = "prefixtrail"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Offline IP network attribution with source evidence"
+license = "Apache-2.0"
+authors = ["Emrul Islam"]
+repository = "https://github.com/emrul/prefixtrail"
+keywords = ["ip", "asn", "network", "cidr", "lookup"]
+categories = ["network-programming", "command-line-utilities"]
+readme = "README.md"
+
+[features]
+default = ["cli"]
+cli = ["dep:clap", "dep:sha2", "dep:tempfile", "dep:ureq"]
+
+[dependencies]
+ipnet = { version = "2", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+clap = { version = "4", features = ["derive"], optional = true }
+csv = "1"
+maxminddb = "0.33"
+sha2 = { version = "0.10", optional = true }
+tempfile = { version = "3", optional = true }
+ureq = { version = "3", default-features = false, features = ["rustls"], optional = true }
+
+[[bin]]
+name = "prefixtrail"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
